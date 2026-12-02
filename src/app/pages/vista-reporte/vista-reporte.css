@@ -1,0 +1,824 @@
+/* =================================
+   ESTRUCTURA GENERAL
+================================= */
+
+.serf-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f3f6fb;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #243247;
+}
+
+.sidebar {
+  width: 220px;
+  min-width: 220px;
+  background: #edf2f9;
+  padding: 25px 18px;
+  border-right: 1px solid #dce4ef;
+}
+
+.sidebar-logo {
+  text-align: center;
+  padding-bottom: 25px;
+  border-bottom: 1px solid #d8e1ed;
+}
+
+.sidebar-logo h2 {
+  color: #174c9b;
+  font-size: 30px;
+  margin: 8px 0;
+  font-weight: 800;
+}
+
+.sidebar-logo p {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #344256;
+}
+
+.logo-icon,
+.document-logo {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  height: 35px;
+}
+
+.logo-icon span,
+.document-logo span {
+  width: 10px;
+  background: #2464b5;
+  border-radius: 2px 2px 0 0;
+}
+
+.logo-icon span:nth-child(1),
+.document-logo span:nth-child(1) {
+  height: 14px;
+}
+
+.logo-icon span:nth-child(2),
+.document-logo span:nth-child(2) {
+  height: 23px;
+}
+
+.logo-icon span:nth-child(3),
+.document-logo span:nth-child(3) {
+  height: 33px;
+}
+
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.menu-item {
+  text-decoration: none;
+  color: #26364a;
+  padding: 13px 12px;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+.menu-item:hover,
+.menu-item.active {
+  background: #dce8f8;
+  color: #174c9b;
+  font-weight: 600;
+}
+
+/* =================================
+   CONTENIDO PRINCIPAL
+================================= */
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.topbar {
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+  background: #ffffff;
+  border-bottom: 1px solid #e1e7ef;
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 13px;
+}
+
+.topbar-brand strong {
+  color: #174c9b;
+  font-size: 20px;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.user-icon {
+  font-size: 25px;
+}
+
+.dashboard-content {
+  padding: 25px 30px;
+}
+
+.page-heading h2 {
+  margin: 0;
+  color: #174c9b;
+  font-size: 25px;
+}
+
+.page-heading p {
+  color: #68778b;
+  margin: 8px 0 20px;
+  font-size: 14px;
+}
+
+/* =================================
+   DOCUMENTO DEL REPORTE
+================================= */
+
+.report-preview {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #ffffff;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 32px;
+  border: 1px solid #dce3ed;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(20, 45, 80, 0.08);
+}
+
+/* =================================
+   MARCA DE AGUA CORPORATIVA
+   POR ENCIMA DE CARDS Y TABLAS
+================================= */
+
+.report-preview,
+#reporte-pdf {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Marca de agua diagonal */
+
+.report-preview .marca-agua-pdf,
+#reporte-pdf .marca-agua-pdf {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  width: 150%;
+
+  transform: translate(-50%, -50%) rotate(-35deg);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+  white-space: nowrap;
+
+  color: #64748b;
+  opacity: 0.12;
+
+  pointer-events: none;
+  user-select: none;
+
+  /* Marca por delante del contenido */
+  z-index: 10;
+}
+
+/* Texto SERF */
+
+.marca-agua-pdf .marca-serf {
+  font-size: 100px;
+  font-weight: 900;
+  letter-spacing: 12px;
+  line-height: 1.2;
+}
+
+/* Nombre empresarial */
+
+.marca-agua-pdf .marca-empresa {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+/* Texto CONFIDENCIAL */
+
+.marca-agua-pdf .marca-confidencial {
+  font-size: 60px;
+  font-weight: 900;
+  letter-spacing: 5px;
+}
+
+/* Contenido del reporte */
+
+.report-preview > *:not(.marca-agua-pdf),
+#reporte-pdf > *:not(.marca-agua-pdf) {
+  position: relative;
+  z-index: 1;
+}
+
+/* =================================
+   CABECERA DEL DOCUMENTO
+================================= */
+
+.document-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+}
+
+.document-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.document-brand h2 {
+  color: #174c9b;
+  font-size: 23px;
+  margin: 0;
+  font-weight: 800;
+}
+
+.document-brand p {
+  font-size: 11px;
+  margin: 4px 0 0;
+  color: #59677a;
+}
+
+.document-logo {
+  height: 30px;
+}
+
+.document-institution {
+  display: flex;
+  flex-direction: column;
+  max-width: 280px;
+  text-align: right;
+  border-left: 1px solid #cbd5e2;
+  padding-left: 18px;
+  font-size: 11px;
+  color: #526176;
+  line-height: 1.5;
+}
+
+.document-line {
+  height: 3px;
+  background: #2464b5;
+  margin: 18px 0 20px;
+}
+
+/* =================================
+   TÍTULO Y PERÍODO
+================================= */
+
+.document-title h1 {
+  color: #183d73;
+  font-size: 23px;
+  margin: 0 0 12px;
+}
+
+.period-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #edf2f9;
+  padding: 11px 14px;
+  border-radius: 5px;
+  font-size: 12px;
+  color: #35465f;
+}
+
+/* =================================
+   SECCIONES
+================================= */
+
+.report-section {
+  margin-top: 22px;
+}
+
+.section-title {
+  background: #e5eefb;
+  color: #183d73;
+  padding: 9px 12px;
+  margin: 0;
+  font-size: 14px;
+  border-radius: 5px 5px 0 0;
+}
+
+/* =================================
+   RESUMEN
+================================= */
+
+.financial-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid #d8e0ea;
+}
+
+.financial-item {
+  padding: 16px;
+  border-right: 1px solid #d8e0ea;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.financial-item:last-child {
+  border-right: none;
+}
+
+.financial-item span {
+  color: #58677b;
+  font-size: 12px;
+}
+
+.financial-item strong {
+  color: #174c9b;
+  font-size: 21px;
+}
+
+/* =================================
+   GRÁFICO Y CONCLUSIONES
+================================= */
+
+.report-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.sales-chart {
+  height: 190px;
+  border: 1px solid #d8e0ea;
+  border-top: none;
+  padding: 15px;
+}
+
+.chart-bars {
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 12px;
+  border-bottom: 1px solid #aab8ca;
+}
+
+.chart-column {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  min-width: 0;
+}
+
+.chart-value {
+  font-size: 10px;
+  color: #53647b;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.chart-bar {
+  width: 65%;
+  max-width: 45px;
+  min-height: 5px;
+  background: #4389df;
+  border-radius: 4px 4px 0 0;
+}
+
+.chart-label {
+  font-size: 11px;
+  color: #526176;
+  padding-bottom: 5px;
+}
+
+.empty-chart {
+  font-size: 12px;
+  color: #78869a;
+  align-self: center;
+}
+
+.conclusions {
+  border: 1px solid #d8e0ea;
+  border-top: none;
+  padding: 15px;
+  min-height: 190px;
+}
+
+.conclusions p {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #3c4b60;
+  margin: 8px 0;
+}
+
+/* =================================
+   TABLA
+================================= */
+
+.document-table {
+  border: 1px solid #d8e0ea;
+  border-top: none;
+  overflow-x: auto;
+}
+
+.document-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.document-table th {
+  background: #f1f5fa;
+  color: #344b6e;
+  font-weight: 700;
+  text-align: left;
+}
+
+.document-table th,
+.document-table td {
+  padding: 11px 10px;
+  border-bottom: 1px solid #dce3ed;
+}
+
+.document-table tbody tr:nth-child(even) {
+  background: #f8fafd;
+}
+
+.amount-cell {
+  text-align: right;
+  font-weight: 600;
+}
+
+.document-table tfoot {
+  background: #e5eefb;
+  color: #183d73;
+  font-weight: 700;
+}
+
+.empty-table {
+  text-align: center;
+  color: #78869a;
+  padding: 20px !important;
+}
+
+/* =================================
+   PIE Y FIRMA
+================================= */
+
+.document-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 30px;
+}
+
+.signature {
+  width: 220px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+}
+
+.signature-line {
+  border-bottom: 1px solid #53647b;
+  height: 35px;
+  margin-bottom: 5px;
+}
+
+.signature span {
+  color: #68778b;
+  font-size: 11px;
+}
+
+.document-total {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+  gap: 7px;
+}
+
+.document-total span {
+  font-size: 12px;
+  color: #53647b;
+}
+
+.document-total strong {
+  color: #174c9b;
+  font-size: 23px;
+}
+
+/* =================================
+   BOTONES
+================================= */
+
+.report-actions {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.btn-back,
+.btn-download {
+  border: none;
+  border-radius: 6px;
+  padding: 13px 25px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.btn-back {
+  background: #e4e8ee;
+  color: #35465f;
+}
+
+.btn-download {
+  background: #174c9b;
+  color: #ffffff;
+}
+
+.btn-back:hover {
+  background: #d3dae5;
+}
+
+.btn-download:hover {
+  background: #103b7b;
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 900px) {
+
+  .sidebar {
+    width: 180px;
+    min-width: 180px;
+  }
+
+  .dashboard-content {
+    padding: 20px 15px;
+  }
+
+  .report-preview {
+    padding: 20px;
+  }
+
+  .report-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+
+  .serf-layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .sidebar-menu {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .topbar {
+    padding: 15px;
+    height: auto;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .document-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .document-institution {
+    text-align: left;
+    border-left: none;
+    border-top: 1px solid #cbd5e2;
+    padding: 10px 0 0;
+  }
+
+  .financial-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .financial-item {
+    border-right: none;
+    border-bottom: 1px solid #d8e0ea;
+  }
+
+  .document-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 25px;
+  }
+
+  .document-total {
+    text-align: left;
+  }
+
+  .report-actions {
+    flex-wrap: wrap;
+  }
+}
+
+/* =================================
+   IMPRESIÓN / GUARDAR PDF
+================================= */
+
+@media print {
+
+  @page {
+    size: A4 landscape;
+    margin: 12mm;
+  }
+
+  body {
+    background: #ffffff !important;
+  }
+
+  /* Ocultar elementos que no se imprimen */
+  .no-print,
+  .sidebar,
+  .topbar,
+  .report-actions {
+    display: none !important;
+  }
+
+  /* Estructura principal */
+  .serf-layout {
+    display: block !important;
+    min-height: auto !important;
+    background: #ffffff !important;
+  }
+
+  .main-content {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .dashboard-content {
+    padding: 0 !important;
+  }
+
+  /* Documento del reporte */
+  .report-preview,
+  #reporte-pdf {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 5px !important;
+    box-sizing: border-box !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Marca de agua */
+  .report-preview .marca-agua-pdf,
+  #reporte-pdf .marca-agua-pdf {
+    opacity: 0.09 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Evitar cortes de secciones */
+  .report-section,
+  .report-columns,
+  .document-footer {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Contenedor de tabla Bootstrap */
+  #reporte-pdf .table-responsive {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  /* Tabla */
+  #reporte-pdf .table-responsive > table {
+    width: 100% !important;
+    max-width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+    margin: 0 !important;
+    font-size: 8px !important;
+  }
+
+  /* Distribución de las 9 columnas */
+  #reporte-pdf .table-responsive > table th:nth-child(1),
+  #reporte-pdf .table-responsive > table td:nth-child(1) {
+    width: 5% !important;
+  }
+
+  #reporte-pdf .table-responsive > table th:nth-child(2),
+  #reporte-pdf .table-responsive > table td:nth-child(2) {
+    width: 10% !important;
+  }
+
+  #reporte-pdf .table-responsive > table th:nth-child(3),
+  #reporte-pdf .table-responsive > table td:nth-child(3) {
+    width: 13% !important;
+  }
+
+  #reporte-pdf .table-responsive > table th:nth-child(4),
+  #reporte-pdf .table-responsive > table td:nth-child(4) {
+    width: 15% !important;
+  }
+
+  #reporte-pdf .table-responsive > table th:nth-child(5),
+  #reporte-pdf .table-responsive > table td:nth-child(5) {
+    width: 9% !important;
+  }
+
+  #reporte-pdf .table-responsive > table th:nth-child(6),
+  #reporte-pdf .table-responsive > table td:nth-child(6) {
+    width: 12% !important;
+  }
+
+  #reporte-pdf .table-responsive > table th:nth-child(7),
+  #reporte-pdf .table-responsive > table td:nth-child(7) {
+    width: 10% !important;
+  }
+
+  #reporte-pdf .table-responsive > table th:nth-child(8),
+  #reporte-pdf .table-responsive > table td:nth-child(8) {
+    width: 15% !important;
+  }
+
+  #reporte-pdf .table-responsive > table th:nth-child(9),
+  #reporte-pdf .table-responsive > table td:nth-child(9) {
+    width: 11% !important;
+  }
+
+  /* Celdas */
+  #reporte-pdf .table-responsive > table th,
+  #reporte-pdf .table-responsive > table td {
+    padding: 4px 3px !important;
+    font-size: 8px !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    vertical-align: middle !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Importes */
+  #reporte-pdf .table-responsive > table td.text-end {
+    text-align: right !important;
+  }
+
+  /* Estado */
+  #reporte-pdf .table-responsive .badge {
+    display: inline-block !important;
+    max-width: 100% !important;
+    padding: 3px !important;
+    font-size: 7px !important;
+    white-space: normal !important;
+  }
+
+  /* Evitar dividir filas */
+  #reporte-pdf .table-responsive > table tbody tr {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}

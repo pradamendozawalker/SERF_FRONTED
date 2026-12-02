@@ -1,0 +1,251 @@
+
+<section class="reportes-page">
+
+  <!-- ENCABEZADO -->
+  <div class="page-header">
+
+    <div>
+      <h1>Generación de reportes</h1>
+
+      <p class="page-description">
+        Genere informes de ventas, inventario y resultados financieros.
+      </p>
+    </div>
+
+  </div>
+
+  <!-- FORMULARIO -->
+  <div class="card reporte-form-card">
+
+    <div class="card-header reporte-header">
+
+      <div class="reporte-icon">
+        <i class="bi bi-file-earmark-bar-graph"></i>
+      </div>
+
+      <div>
+        <h2>Generar reporte</h2>
+
+        <p>
+          Seleccione el tipo de informe y el periodo que desea consultar.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="card-body">
+
+      <form (ngSubmit)="generarReporte()">
+
+        <div class="form-grid">
+
+          <!-- TIPO DE REPORTE -->
+          <div class="form-group">
+
+            <label for="tipo">
+              Tipo de reporte
+            </label>
+
+            <select
+              id="tipo"
+              name="tipo"
+              [(ngModel)]="reporte.tipo"
+              class="form-select"
+              required>
+
+              <option value="VENTAS">
+                Reporte de ventas
+              </option>
+
+              <option value="INVENTARIO">
+                Reporte de inventario
+              </option>
+
+              <option value="FINANCIERO">
+                Reporte financiero
+              </option>
+
+            </select>
+
+          </div>
+
+          <!-- FECHA INICIO -->
+          <div class="form-group">
+
+            <label for="fechaInicio">
+              Fecha de inicio
+            </label>
+
+            <input
+              id="fechaInicio"
+              type="date"
+              name="fechaInicio"
+              [(ngModel)]="reporte.fechaInicio"
+              class="form-control"
+              required>
+
+          </div>
+
+          <!-- FECHA FIN -->
+          <div class="form-group">
+
+            <label for="fechaFin">
+              Fecha de fin
+            </label>
+
+            <input
+              id="fechaFin"
+              type="date"
+              name="fechaFin"
+              [(ngModel)]="reporte.fechaFin"
+              class="form-control"
+              required>
+
+          </div>
+
+          <!-- FORMATO -->
+          <div class="form-group">
+
+            <label for="formato">
+              Formato del reporte
+            </label>
+
+            <select
+              id="formato"
+              name="formato"
+              [(ngModel)]="reporte.formato"
+              class="form-select"
+              required>
+
+              <option value="PDF">
+                PDF
+              </option>
+
+            </select>
+
+          </div>
+
+        </div>
+
+        <!-- BOTONES -->
+        <div class="form-actions">
+
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="cargando">
+
+            <i class="bi bi-file-earmark-pdf"></i>
+
+            {{ cargando ? 'Generando...' : 'Generar reporte' }}
+
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-outline-primary"
+            (click)="generarReporte()"
+            [disabled]="cargando">
+
+            <i class="bi bi-eye"></i>
+            Vista previa
+
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-secondary"
+            (click)="cancelar()"
+            [disabled]="cargando">
+
+            <i class="bi bi-x-circle"></i>
+            Cancelar
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  <!-- INFORMACIÓN DEL REPORTE -->
+  <div class="card reporte-info-card">
+
+    <div class="card-header">
+      <h2>
+        <i class="bi bi-info-circle"></i>
+        Información del reporte
+      </h2>
+    </div>
+
+    <div class="card-body">
+
+      <div class="reporte-info-content">
+
+        <div class="info-icon">
+          <i class="bi bi-lightbulb"></i>
+        </div>
+
+        <p>
+          {{ reporte.tipo === 'VENTAS'
+            ? 'Consulte las ventas realizadas durante el periodo seleccionado.'
+            : reporte.tipo === 'INVENTARIO'
+              ? 'Consulte las existencias, costos y valorización actual de los productos.'
+              : 'Consulte los ingresos, costos y utilidad bruta de las ventas del periodo.'
+          }}
+        </p>
+
+      </div>
+
+      <!-- TIPOS DE REPORTES -->
+      <div class="reportes-tipos">
+
+        <div class="tipo-reporte">
+
+          <div class="tipo-icon ventas-icon">
+            <i class="bi bi-cart-check"></i>
+          </div>
+
+          <div>
+            <h3>Ventas</h3>
+            <p>Información de las operaciones comerciales.</p>
+          </div>
+
+        </div>
+
+        <div class="tipo-reporte">
+
+          <div class="tipo-icon inventario-icon">
+            <i class="bi bi-box-seam"></i>
+          </div>
+
+          <div>
+            <h3>Inventario</h3>
+            <p>Existencias y valorización de productos.</p>
+          </div>
+
+        </div>
+
+        <div class="tipo-reporte">
+
+          <div class="tipo-icon financiero-icon">
+            <i class="bi bi-graph-up"></i>
+          </div>
+
+          <div>
+            <h3>Financiero</h3>
+            <p>Ingresos, costos y utilidad bruta.</p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

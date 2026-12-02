@@ -1,0 +1,857 @@
+<div class="container-fluid py-4">
+
+  <!-- BOTONES DE ACCIÓN -->
+  <div class="report-actions acciones-reporte d-flex justify-content-between align-items-center mb-4">
+
+    <button
+      type="button"
+      class="btn btn-outline-secondary btn-back"
+      (click)="regresar()">
+
+      <i class="bi bi-arrow-left"></i>
+      Regresar
+
+    </button>
+
+    <button
+      type="button"
+      class="btn btn-primary btn-download"
+      (click)="descargarReporte()">
+
+      <i class="bi bi-file-earmark-pdf"></i>
+      Descargar PDF
+
+    </button>
+
+  </div>
+
+
+  <!-- CONTENIDO DEL REPORTE PDF -->
+  <div id="reporte-pdf" class="reporte-documento report-preview">
+
+    <!-- MARCA DE AGUA -->
+    <div class="marca-agua-pdf" aria-hidden="true">
+
+      <div class="marca-serf">
+        SERF
+      </div>
+
+      <div class="marca-empresa">
+        SISTEMA DE GESTIÓN EMPRESARIAL
+      </div>
+
+      <div class="marca-confidencial">
+        CONFIDENCIAL
+      </div>
+
+    </div>
+
+
+    <!-- ENCABEZADO GENERAL -->
+    <div class="reporte-header mb-4">
+
+      <h1 class="fw-bold">
+        SERF
+      </h1>
+
+      <p class="text-muted mb-0">
+        Sistema de gestión empresarial
+      </p>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- REPORTE DE VENTAS -->
+    <!-- ================================================= -->
+
+    <section *ngIf="esReporteVentas()" class="reporte-seccion">
+
+      <!-- ENCABEZADO -->
+      <div class="mb-4">
+
+        <h2 class="fw-bold">
+          Reporte de ventas
+        </h2>
+
+        <p class="text-muted mb-0">
+          Periodo:
+          {{ reporte.fechaInicio }} -
+          {{ reporte.fechaFin }}
+        </p>
+
+      </div>
+
+
+      <!-- RESUMEN DE VENTAS -->
+      <div class="row g-3 mb-4">
+
+        <div class="col-md-6">
+
+          <div class="card shadow-sm h-100">
+            <div class="card-body">
+
+              <span class="text-muted">
+                Cantidad de ventas
+              </span>
+
+              <h4 class="fw-bold mt-2">
+                {{ resumen.cantidadVentas }}
+              </h4>
+
+            </div>
+          </div>
+
+        </div>
+
+
+        <div class="col-md-6">
+
+          <div class="card shadow-sm h-100">
+            <div class="card-body">
+
+              <span class="text-muted">
+                Total vendido
+              </span>
+
+              <h4 class="fw-bold text-success mt-2">
+                S/ {{ formatearMonto(resumen.totalVendido) }}
+              </h4>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- GRÁFICO DE VENTAS -->
+      <div class="card shadow-sm mb-4">
+
+        <div class="card-header bg-white py-3">
+
+          <h5 class="fw-bold mb-0">
+            Ventas por mes
+          </h5>
+
+        </div>
+
+        <div class="card-body">
+
+          <div
+            *ngIf="graficoVentas.length > 0"
+            class="d-flex align-items-end justify-content-around"
+            style="height: 180px; gap: 15px;">
+
+            <div
+              *ngFor="let dato of graficoVentas"
+              class="d-flex flex-column align-items-center justify-content-end"
+              style="flex: 1; height: 100%;">
+
+              <span class="small fw-semibold mb-1">
+                {{ formatearMonto(dato.total) }}
+              </span>
+
+              <div
+                class="bg-primary rounded-top w-100"
+                [style.height.%]="alturaBarra(dato.total)"
+                style="min-height: 5px;">
+              </div>
+
+              <span class="small text-muted mt-2">
+                {{ dato.mes }}
+              </span>
+
+            </div>
+
+          </div>
+
+          <p
+            *ngIf="graficoVentas.length === 0"
+            class="text-center text-muted py-4">
+
+            No hay información para mostrar en el gráfico.
+
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- DETALLE DE VENTAS -->
+      <div class="card shadow-sm mb-4">
+
+        <div class="card-header bg-white py-3">
+
+          <h5 class="fw-bold mb-0">
+            Detalle de ventas
+          </h5>
+
+        </div>
+
+        <div class="table-responsive">
+
+          <table class="table table-bordered table-hover align-middle mb-0">
+
+            <thead class="table-light">
+
+              <tr>
+                <th>Fecha</th>
+                <th>N.º factura</th>
+                <th>Cliente</th>
+                <th class="text-end">Total</th>
+              </tr>
+
+            </thead>
+
+            <tbody>
+
+              <tr *ngFor="let venta of ventas">
+
+                <td>
+                  {{ obtenerFecha(venta.fecha) }}
+                </td>
+
+                <td>
+                  {{ venta.numero_factura || venta.id }}
+                </td>
+
+                <td>
+                  {{ obtenerCliente(venta) }}
+                </td>
+
+                <td class="text-end">
+                  S/ {{ formatearMonto(venta.total) }}
+                </td>
+
+              </tr>
+
+              <tr *ngIf="ventas.length === 0">
+
+                <td colspan="4" class="text-center text-muted py-4">
+                  No existen ventas en el periodo seleccionado.
+                </td>
+
+              </tr>
+
+            </tbody>
+
+            <tfoot class="table-light">
+
+              <tr>
+
+                <th colspan="3">
+                  TOTAL
+                </th>
+
+                <th class="text-end">
+                  S/ {{ formatearMonto(resumen.totalVendido) }}
+                </th>
+
+              </tr>
+
+            </tfoot>
+
+          </table>
+
+        </div>
+
+      </div>
+
+
+      <!-- PRODUCTOS VENDIDOS -->
+      <div class="card shadow-sm">
+
+        <div class="card-header bg-white py-3">
+
+          <h5 class="fw-bold mb-0">
+            Productos vendidos
+          </h5>
+
+        </div>
+
+        <div class="table-responsive">
+
+          <table class="table table-bordered table-hover align-middle mb-0">
+
+            <thead class="table-light">
+
+              <tr>
+                <th>Producto</th>
+                <th class="text-end">Cantidad</th>
+                <th class="text-end">Precio unitario</th>
+                <th class="text-end">Subtotal</th>
+              </tr>
+
+            </thead>
+
+            <tbody>
+
+              <tr *ngFor="let producto of productosVendidos">
+
+                <td>
+                  {{ producto.nombre }}
+                </td>
+
+                <td class="text-end">
+                  {{ producto.cantidad }}
+                </td>
+
+                <td class="text-end">
+                  S/ {{ formatearMonto(producto.precioUnitario) }}
+                </td>
+
+                <td class="text-end">
+                  S/ {{ formatearMonto(producto.subtotal) }}
+                </td>
+
+              </tr>
+
+              <tr *ngIf="productosVendidos.length === 0">
+
+                <td colspan="4" class="text-center text-muted py-4">
+                  No hay productos vendidos.
+                </td>
+
+              </tr>
+
+            </tbody>
+
+            <tfoot class="table-light">
+
+              <tr>
+
+                <th colspan="3">
+                  TOTAL DE PRODUCTOS
+                </th>
+
+                <th class="text-end">
+                  S/ {{ formatearMonto(totalProductos) }}
+                </th>
+
+              </tr>
+
+            </tfoot>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================================================= -->
+    <!-- REPORTE DE INVENTARIO -->
+    <!-- ================================================= -->
+
+    <section *ngIf="esReporteInventario()" class="reporte-seccion">
+
+      <!-- ENCABEZADO -->
+      <div class="reporte-header mb-4">
+
+        <h2 class="fw-bold">
+          Reporte de inventario
+        </h2>
+
+        <p class="text-muted mb-0">
+          Fecha de consulta:
+          {{ obtenerFecha(reporte.fechaInicio) }}
+        </p>
+
+      </div>
+
+
+      <!-- RESUMEN GENERAL -->
+      <div class="resumen-reporte row g-3 mb-4">
+
+        <div class="col-md-4 col-lg">
+
+          <div class="card shadow-sm h-100">
+            <div class="card-body">
+
+              <span class="text-muted">
+                Productos registrados
+              </span>
+
+              <h4 class="fw-bold mt-2">
+                {{ resumen.totalProductos }}
+              </h4>
+
+            </div>
+          </div>
+
+        </div>
+
+
+        <div class="col-md-4 col-lg">
+
+          <div class="card shadow-sm h-100">
+            <div class="card-body">
+
+              <span class="text-muted">
+                Unidades en stock
+              </span>
+
+              <h4 class="fw-bold mt-2">
+                {{ resumen.totalUnidades }}
+              </h4>
+
+            </div>
+          </div>
+
+        </div>
+
+
+        <div class="col-md-4 col-lg">
+
+          <div class="card shadow-sm h-100">
+            <div class="card-body">
+
+              <span class="text-muted">
+                Valor del inventario
+              </span>
+
+              <h4 class="fw-bold text-success mt-2">
+                S/ {{ formatearMonto(resumen.valorTotalInventario) }}
+              </h4>
+
+            </div>
+          </div>
+
+        </div>
+
+
+        <div class="col-md-4 col-lg">
+
+          <div class="card shadow-sm h-100">
+            <div class="card-body">
+
+              <span class="text-muted">
+                Stock bajo
+              </span>
+
+              <h4 class="fw-bold text-warning mt-2">
+                {{ resumen.productosStockBajo }}
+              </h4>
+
+            </div>
+          </div>
+
+        </div>
+
+
+        <div class="col-md-4 col-lg">
+
+          <div class="card shadow-sm h-100">
+            <div class="card-body">
+
+              <span class="text-muted">
+                Productos agotados
+              </span>
+
+              <h4 class="fw-bold text-danger mt-2">
+                {{ resumen.productosSinStock }}
+              </h4>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- DETALLE DE PRODUCTOS -->
+      <div class="card shadow-sm">
+
+        <div class="card-header bg-white py-3">
+
+          <h5 class="fw-bold mb-0">
+            Detalle de existencias
+          </h5>
+
+        </div>
+
+        <div class="table-responsive">
+
+          <table class="table table-bordered table-hover align-middle mb-0">
+
+            <thead class="table-light">
+
+              <tr>
+                <th>ID</th>
+                <th>Código</th>
+                <th>Producto</th>
+                <th>Categoría</th>
+                <th class="text-end">Cantidad</th>
+                <th class="text-end">Costo unitario</th>
+                <th class="text-end">Precio venta</th>
+                <th class="text-end">Valor stock</th>
+                <th>Estado</th>
+              </tr>
+
+            </thead>
+
+            <tbody>
+
+              <tr *ngFor="let producto of productos">
+
+                <td>
+                  {{ producto.id }}
+                </td>
+
+                <td>
+                  {{ producto.codigo || '-' }}
+                </td>
+
+                <td class="fw-semibold">
+                  {{ producto.nombre }}
+                </td>
+
+                <td>
+                  {{ producto.categoria || '-' }}
+                </td>
+
+                <td class="text-end">
+                  {{ obtenerStock(producto) }}
+                </td>
+
+                <td class="text-end">
+                  S/ {{ formatearMonto(obtenerCosto(producto)) }}
+                </td>
+
+                <td class="text-end">
+                  S/ {{ formatearMonto(producto.precio_venta) }}
+                </td>
+
+                <td class="text-end fw-semibold">
+                  S/ {{ formatearMonto(obtenerValorInventario(producto)) }}
+                </td>
+
+                <td>
+
+                  <span
+                    class="badge"
+                    [ngClass]="{
+                      'bg-danger': obtenerStock(producto) <= 0,
+                      'bg-warning text-dark': obtenerStock(producto) > 0 && obtenerStock(producto) <= 5,
+                      'bg-success': obtenerStock(producto) > 5
+                    }">
+
+                    {{ obtenerEstadoStock(producto) }}
+
+                  </span>
+
+                </td>
+
+              </tr>
+
+
+              <tr *ngIf="productos.length === 0">
+
+                <td colspan="9" class="text-center text-muted py-4">
+                  No hay productos registrados.
+                </td>
+
+              </tr>
+
+            </tbody>
+
+
+            <!-- TOTALES -->
+            <tfoot class="table-light">
+
+              <tr>
+
+                <th colspan="4">
+                  TOTAL
+                </th>
+
+                <th class="text-end">
+                  {{ resumen.totalUnidades }}
+                </th>
+
+                <th colspan="2"></th>
+
+                <th class="text-end">
+                  S/ {{ formatearMonto(resumen.valorTotalInventario) }}
+                </th>
+
+                <th></th>
+
+              </tr>
+
+            </tfoot>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================================================= -->
+    <!-- REPORTE FINANCIERO -->
+    <!-- ================================================= -->
+
+    <section *ngIf="esReporteFinanciero()" class="reporte-seccion">
+
+      <!-- ENCABEZADO -->
+      <div class="reporte-header mb-4">
+
+        <h2 class="fw-bold">
+          Reporte financiero
+        </h2>
+
+        <p class="text-muted mb-0">
+          Periodo:
+          {{ reporte.fechaInicio }} -
+          {{ reporte.fechaFin }}
+        </p>
+
+      </div>
+
+
+      <!-- RESUMEN FINANCIERO -->
+      <div class="resumen-reporte row g-3 mb-4">
+
+        <div class="col-md-4">
+
+          <div class="card shadow-sm h-100">
+            <div class="card-body">
+
+              <span class="text-muted">
+                Ingresos por ventas
+              </span>
+
+              <h4 class="fw-bold text-primary mt-2">
+                S/ {{ formatearMonto(resumen.totalIngresos) }}
+              </h4>
+
+            </div>
+          </div>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+          <div class="card shadow-sm h-100">
+            <div class="card-body">
+
+              <span class="text-muted">
+                Costo de ventas
+              </span>
+
+              <h4 class="fw-bold text-warning mt-2">
+                S/ {{ formatearMonto(resumen.costoVentas) }}
+              </h4>
+
+            </div>
+          </div>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+          <div class="card shadow-sm h-100">
+            <div class="card-body">
+
+              <span class="text-muted">
+                Utilidad bruta
+              </span>
+
+              <h4 class="fw-bold text-success mt-2">
+                S/ {{ formatearMonto(resumen.utilidadBruta) }}
+              </h4>
+
+            </div>
+          </div>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+          <div class="card shadow-sm h-100">
+            <div class="card-body">
+
+              <span class="text-muted">
+                Ventas realizadas
+              </span>
+
+              <h4 class="fw-bold mt-2">
+                {{ resumen.cantidadVentas }}
+              </h4>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- DETALLE FINANCIERO -->
+      <div class="card shadow-sm">
+
+        <div class="card-header bg-white py-3">
+
+          <h5 class="fw-bold mb-0">
+            Detalle financiero de ventas
+          </h5>
+
+        </div>
+
+        <div class="table-responsive">
+
+          <table class="table table-bordered table-hover align-middle mb-0">
+
+            <thead class="table-light">
+
+              <tr>
+                <th>Fecha</th>
+                <th>N.º factura</th>
+                <th>Cliente</th>
+                <th class="text-end">Importe</th>
+              </tr>
+
+            </thead>
+
+            <tbody>
+
+              <tr *ngFor="let venta of ventas">
+
+                <td>
+                  {{ obtenerFecha(venta.fecha) }}
+                </td>
+
+                <td>
+                  {{ venta.numero_factura || venta.id }}
+                </td>
+
+                <td>
+                  {{ obtenerCliente(venta) }}
+                </td>
+
+                <td class="text-end fw-semibold">
+                  S/ {{ formatearMonto(venta.total) }}
+                </td>
+
+              </tr>
+
+
+              <tr *ngIf="ventas.length === 0">
+
+                <td colspan="4" class="text-center text-muted py-4">
+                  No existen ventas en el periodo seleccionado.
+                </td>
+
+              </tr>
+
+            </tbody>
+
+
+            <tfoot class="table-light">
+
+              <tr>
+
+                <th colspan="3">
+                  TOTAL DE INGRESOS
+                </th>
+
+                <th class="text-end">
+                  S/ {{ formatearMonto(resumen.totalIngresos) }}
+                </th>
+
+              </tr>
+
+            </tfoot>
+
+          </table>
+
+        </div>
+
+      </div>
+
+
+      <!-- RESULTADO FINANCIERO -->
+      <div class="card shadow-sm mt-4">
+
+        <div class="card-body">
+
+          <h5 class="fw-bold mb-3">
+            Resultado del periodo
+          </h5>
+
+          <div class="d-flex justify-content-between mb-2">
+
+            <span>
+              Ingresos por ventas
+            </span>
+
+            <strong>
+              S/ {{ formatearMonto(resumen.totalIngresos) }}
+            </strong>
+
+          </div>
+
+          <div class="d-flex justify-content-between mb-2">
+
+            <span>
+              (-) Costo de ventas
+            </span>
+
+            <strong>
+              S/ {{ formatearMonto(resumen.costoVentas) }}
+            </strong>
+
+          </div>
+
+          <hr>
+
+          <div class="d-flex justify-content-between">
+
+            <span class="fw-bold">
+              UTILIDAD BRUTA
+            </span>
+
+            <strong
+              class="fs-5"
+              [ngClass]="{
+                'text-success': resumen.utilidadBruta >= 0,
+                'text-danger': resumen.utilidadBruta < 0
+              }">
+
+              S/ {{ formatearMonto(resumen.utilidadBruta) }}
+
+            </strong>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- PIE DEL REPORTE -->
+    <div class="text-center text-muted mt-4 pt-3 border-top">
+
+      <small>
+        SERF - Sistema de gestión empresarial
+      </small>
+
+    </div>
+
+  </div>
+
+</div>

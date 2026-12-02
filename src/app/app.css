@@ -1,0 +1,125 @@
+
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.serf-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f3f6fb;
+}
+
+/* MENÚ LATERAL */
+.sidebar {
+  width: 282px;
+  min-width: 282px;
+  background: #19385f;
+  color: #ffffff;
+  min-height: 100vh;
+  padding: 28px 17px;
+}
+
+.sidebar-brand {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.sidebar-brand h1 {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.sidebar-brand p {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* OPCIONES DEL MENÚ */
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar-menu a {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 16px;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 7px;
+  font-size: 16px;
+  transition: background 0.2s ease;
+}
+
+.sidebar-menu a:hover {
+  background: #254d7c;
+}
+
+.sidebar-menu a.active {
+  background: #2d5b91;
+  font-weight: 600;
+}
+
+.sidebar-menu i {
+  font-size: 19px;
+}
+
+/* ÁREA PRINCIPAL */
+.main-content {
+  flex: 1;
+  min-width: 0;
+}
+
+/* BARRA SUPERIOR */
+.topbar {
+  height: 84px;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  padding: 0 34px;
+}
+
+.topbar h2 {
+  color: #19385f;
+  font-size: 27px;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* CONTENIDO */
+.page-content {
+  padding: 32px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .serf-layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: 100%;
+    min-height: auto;
+  }
+
+  .sidebar-menu {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .sidebar-menu a {
+    flex: 1;
+    min-width: 120px;
+  }
+
+  .page-content {
+    padding: 18px;
+  }
+}

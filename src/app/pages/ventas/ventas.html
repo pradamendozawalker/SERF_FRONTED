@@ -1,0 +1,314 @@
+
+<section class="ventas-page">
+
+  <!-- ENCABEZADO -->
+  <div class="page-header">
+    <div>
+      <h1>Registro de ventas</h1>
+      <p class="page-description">
+        Ingrese la información correspondiente a la venta.
+      </p>
+    </div>
+  </div>
+
+  <!-- FORMULARIO DE VENTAS -->
+  <div class="card ventas-form-card">
+
+    <div class="card-header">
+      <h2>Nueva venta</h2>
+    </div>
+
+    <div class="card-body">
+
+      <form (ngSubmit)="registrarVenta()">
+
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label for="numeroFactura">Número de factura *</label>
+
+            <input
+              id="numeroFactura"
+              type="text"
+              class="form-control"
+              name="numeroFactura"
+              [(ngModel)]="venta.numeroFactura"
+              readonly
+              clas="form-control"
+              />
+          </div>
+
+          <div class="form-group">
+            <label for="cliente">Cliente *</label>
+
+            <input
+              id="cliente"
+              type="text"
+              class="form-control"
+              name="cliente"
+              [(ngModel)]="venta.cliente"
+              minlength="2"
+              maxlength="150"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label for="producto">Producto *</label>
+
+            <select
+              id="producto"
+              class="form-select"
+              name="producto_id"
+              [(ngModel)]="venta.producto_id"
+              required>
+
+              <option [ngValue]="0" disabled>
+                Seleccione un producto
+              </option>
+
+              <option
+                *ngFor="let producto of listaProductos"
+                [ngValue]="producto.id">
+
+                {{ producto.codigo }} -
+                {{ producto.nombre }} -
+                S/ {{ producto.precio_venta_sugerido | number:'1.2-2' }}
+
+              </option>
+
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="cantidad">Cantidad *</label>
+
+            <input
+              id="cantidad"
+              type="number"
+              class="form-control"
+              name="cantidad"
+              [(ngModel)]="venta.cantidad"
+              min="1"
+              [max]="productoSeleccionado?.cantidad_stock"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label for="precioUnitario">Precio unitario (S/)</label>
+
+            <input
+              id="precioUnitario"
+              type="number"
+              class="form-control"
+              name="precioUnitario"
+              [value]="precioUnitario"
+              readonly>
+          </div>
+
+          <div class="form-group">
+            <label for="metodoPago">Método de pago *</label>
+
+            <select
+              id="metodoPago"
+              class="form-select"
+              name="metodoPago"
+              [(ngModel)]="venta.metodoPago"
+              required>
+
+              <option value="EFECTIVO">Efectivo</option>
+              <option value="TARJETA">Tarjeta</option>
+              <option value="TRANSFERENCIA">Transferencia</option>
+
+            </select>
+          </div>
+
+        </div>
+
+        <!-- TOTAL -->
+        <div class="total-venta">
+          <div>
+            <span>Total estimado</span>
+            <small>Importe de la venta</small>
+          </div>
+
+          <strong>
+            S/ {{ total | number:'1.2-2' }}
+          </strong>
+        </div>
+
+        <!-- BOTONES -->
+        <div class="form-actions">
+
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="registrandoVenta">
+
+            <i class="bi bi-check-circle"></i>
+
+            {{ registrandoVenta ? 'Registrando...' : 'Registrar venta' }}
+
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-secondary"
+            (click)="cancelar()">
+
+            <i class="bi bi-x-circle"></i>
+            Cancelar
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+  <!-- HISTORIAL DE VENTAS -->
+  <div class="card historial-card">
+
+    <div class="card-header historial-header">
+
+      <div>
+        <h2>Historial de ventas</h2>
+
+        <p>
+          Consulte las ventas registradas en el sistema.
+        </p>
+      </div>
+
+      <button
+        type="button"
+        class="btn btn-outline-primary"
+        (click)="cargarHistorialVentas()"
+        [disabled]="cargandoVentas">
+
+        <i class="bi bi-arrow-clockwise"></i>
+
+        {{ cargandoVentas ? 'Actualizando...' : 'Actualizar' }}
+
+      </button>
+
+    </div>
+
+    <div class="card-body">
+
+      <!-- CARGANDO -->
+      <div class="mensaje-carga" *ngIf="cargandoVentas">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Cargando...</span>
+        </div>
+
+        <p>Cargando historial de ventas...</p>
+      </div>
+
+      <!-- TABLA -->
+      <div class="table-responsive" *ngIf="!cargandoVentas">
+
+        <table
+          class="table table-hover align-middle"
+          *ngIf="listaVentas.length > 0">
+
+          <thead>
+            <tr>
+              <th>Factura</th>
+              <th>Cliente</th>
+              <th>Fecha</th>
+              <th>Producto vendido</th>
+              <th>Método de pago</th>
+              <th>Total</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr *ngFor="let venta of listaVentas">
+
+              <td>
+                <span class="factura-badge">
+                  {{ venta.numero_factura }}
+                </span>
+              </td>
+
+              <td>
+                {{ venta.cliente }}
+              </td>
+
+              <td>
+                {{ venta.fecha | date:'dd/MM/yyyy HH:mm' }}
+              </td>
+
+              <td>
+
+                <div
+                  class="detalle-producto"
+                  *ngFor="let detalle of venta.detalles">
+
+                  <strong>
+                    {{ obtenerNombreProducto(detalle.producto_id) }}
+                  </strong>
+
+                  <small>
+                    {{ detalle.cantidad }} unidad(es)
+                    × S/ {{ detalle.precio_unitario | number:'1.2-2' }}
+                  </small>
+
+                </div>
+
+              </td>
+
+              <td>
+                <span class="metodo-pago-badge">
+                  {{ venta.metodo_pago }}
+                </span>
+              </td>
+
+              <td>
+                <strong class="total-tabla">
+                  S/ {{ venta.total | number:'1.2-2' }}
+                </strong>
+              </td>
+
+              <td>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline-danger"
+                  (click)="anularVenta(venta)">
+
+                  <i class="bi bi-x-circle"></i>
+                  Anular
+
+                </button>
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+        <!-- SIN VENTAS -->
+        <div
+          class="sin-ventas"
+          *ngIf="listaVentas.length === 0">
+
+          <i class="bi bi-receipt"></i>
+
+          <h3>No hay ventas registradas</h3>
+
+          <p>
+            Las ventas registradas aparecerán aquí.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</section>

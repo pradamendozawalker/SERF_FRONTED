@@ -1,0 +1,204 @@
+
+.configuracion-page {
+  width: 100%;
+  color: #26364a;
+}
+
+/* ENCABEZADO */
+
+.page-header {
+  margin-bottom: 25px;
+}
+
+.page-header h1 {
+  color: #19385f;
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.page-description {
+  color: #718096;
+  font-size: 14px;
+  margin-bottom: 0;
+}
+
+/* TARJETA */
+
+.configuracion-card {
+  max-width: 900px;
+  background: #ffffff;
+  border: 1px solid #e5eaf1;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(25, 56, 95, 0.05);
+  overflow: hidden;
+}
+
+.configuracion-card .card-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #ffffff;
+  border-bottom: 1px solid #edf0f5;
+  padding: 24px;
+}
+
+.configuracion-header h2 {
+  color: #19385f;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 6px;
+}
+
+.configuracion-header p {
+  color: #718096;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* ICONO */
+
+.configuracion-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  background: #edf4fd;
+  color: #24558b;
+  border-radius: 10px;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+/* FORMULARIO */
+
+.configuracion-card .card-body {
+  padding: 28px;
+}
+
+.configuration-fields {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 25px;
+}
+
+.configuration-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.configuration-field label {
+  color: #34445a;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.configuration-field label span {
+  color: #dc3545;
+}
+
+.configuration-input {
+  display: flex;
+  align-items: stretch;
+}
+
+.configuration-input .input-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  min-width: 46px;
+  background: #f3f6fa;
+  border: 1px solid #dce3ed;
+  border-right: none;
+  border-radius: 7px 0 0 7px;
+  color: #52657d;
+}
+
+.configuration-input .form-control,
+.configuration-input .form-select {
+  min-height: 45px;
+  border: 1px solid #dce3ed;
+  border-radius: 0 7px 7px 0;
+  font-size: 14px;
+}
+
+.configuration-input .form-control:focus,
+.configuration-input .form-select:focus {
+  border-color: #3b70b5;
+  box-shadow: 0 0 0 3px rgba(59, 112, 181, 0.12);
+}
+
+.field-help {
+  color: #718096;
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+/* AVISO */
+
+.configuration-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f0f5fc;
+  border: 1px solid #dce8f7;
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 30px;
+}
+
+.configuration-info .info-icon {
+  color: #24558b;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.configuration-info p {
+  color: #52657d;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* BOTÓN */
+
+.configuration-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 28px;
+}
+
+.configuration-actions .btn {
+  min-height: 44px;
+  padding: 10px 22px;
+  border-radius: 7px;
+  font-weight: 500;
+}
+
+.configuration-actions .btn-primary {
+  background: #24558b;
+  border-color: #24558b;
+}
+
+.configuration-actions .btn-primary:hover {
+  background: #193f6c;
+  border-color: #193f6c;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+  .configuracion-card .card-body {
+    padding: 18px;
+  }
+
+  .configuracion-card .card-header {
+    padding: 18px;
+  }
+
+  .configuration-actions .btn {
+    width: 100%;
+  }
+}

@@ -1,0 +1,58 @@
+
+<div class="login-page">
+  <div class="login-card">
+
+    <div class="logo-serf">
+      <div class="logo-icon">▮▮▮</div>
+      <h1>SERF</h1>
+    </div>
+
+    <h2>Sistema Empresarial de Gestión de Reportes Financieros</h2>
+
+    <p class="login-subtitle">
+      Ingrese su usuario o correo electrónico
+    </p>
+
+    <form (ngSubmit)="iniciarSesion()">
+
+      <div class="mb-3">
+        <label for="correo" class="form-label">
+          Correo electrónico
+        </label>
+
+        <input
+          id="correo"
+          type="email"
+          class="form-control"
+          name="correo"
+          [(ngModel)]="correo"
+          placeholder="Ingrese su correo"
+          required
+        />
+      </div>
+
+      <div class="mb-4">
+        <label for="password" class="form-label">
+          Contraseña
+        </label>
+
+        <input
+          id="password"
+          type="password"
+          class="form-control"
+          name="password"
+          [(ngModel)]="password"
+          placeholder="Ingrese su contraseña"
+          required
+        />
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100">
+        INICIAR SESIÓN
+      </button>
+
+    </form>
+
+  </div>
+</div>
+

@@ -1,0 +1,66 @@
+
+<div class="serf-layout">
+
+  <aside class="sidebar">
+
+    <div class="sidebar-brand">
+      <h1>SERF</h1>
+
+      <p>
+        Sistema Empresarial de Gestión de
+        Reportes Financieros
+      </p>
+    </div>
+
+    <nav class="sidebar-menu">
+
+      <a routerLink="/dashboard"
+         routerLinkActive="active"
+         [routerLinkActiveOptions]="{ exact: true }">
+        <i class="bi bi-house"></i>
+        <span>Inicio</span>
+      </a>
+
+      <a routerLink="/productos" routerLinkActive="active">
+        <i class="bi bi-box-seam"></i>
+        <span>Productos</span>
+      </a>
+
+      <a routerLink="/ventas" routerLinkActive="active">
+        <i class="bi bi-cart"></i>
+        <span>Ventas</span>
+      </a>
+
+      <a routerLink="/configuracion" routerLinkActive="active">
+        <i class="bi bi-gear"></i>
+        <span>Configuración</span>
+      </a>
+
+      <a routerLink="/reportes" routerLinkActive="active">
+        <i class="bi bi-file-earmark-bar-graph"></i>
+        <span>Reportes</span>
+      </a>
+
+       <!-- NUEVA OPCIÓN -->
+            <a class="cerrar-sesion" (click)="cerrarSesion()">
+            <i class="bi bi-box-arrow-right"></i>
+                 Cerrar sesión
+        </a>
+
+    </nav>
+
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <h2>Panel de gestión</h2>
+    </header>
+
+    <div class="page-content">
+      <router-outlet></router-outlet>
+    </div>
+
+  </main>
+
+</div>

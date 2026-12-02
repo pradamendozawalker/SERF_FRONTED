@@ -1,0 +1,171 @@
+
+<section class="configuracion-page">
+
+  <!-- ENCABEZADO -->
+  <div class="page-header">
+
+    <div>
+      <h1>Configuración general</h1>
+
+      <p class="page-description">
+        Establezca la configuración de moneda del sistema.
+      </p>
+    </div>
+
+  </div>
+
+  <!-- TARJETA DE CONFIGURACIÓN -->
+  <div class="card configuracion-card">
+
+    <!-- ENCABEZADO DE LA TARJETA -->
+    <div class="card-header configuracion-header">
+
+      <div class="configuracion-icon">
+        <i class="bi bi-currency-exchange"></i>
+      </div>
+
+      <div>
+        <h2>Configuración de moneda</h2>
+
+        <p>
+          Defina la moneda corporativa y el tipo de cambio.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- FORMULARIO -->
+    <div class="card-body">
+
+      <form
+        (ngSubmit)="guardarConfiguracion()">
+
+        <div class="configuration-fields">
+
+          <!-- MONEDA CORPORATIVA -->
+          <div class="configuration-field">
+
+            <label for="moneda">
+              Moneda corporativa <span>*</span>
+            </label>
+
+            <div class="configuration-input">
+
+              <span class="input-icon">
+                <i class="bi bi-currency-dollar"></i>
+              </span>
+
+              <select
+                id="moneda"
+                class="form-select"
+                name="moneda"
+                [(ngModel)]="configuracion.moneda"
+                required>
+
+                <option value="PEN">
+                  Sol peruano (S/)
+                </option>
+
+                <option value="USD">
+                  Dólar estadounidense ($)
+                </option>
+
+              </select>
+
+            </div>
+
+          </div>
+
+          <!-- TIPO DE CAMBIO -->
+          <div class="configuration-field">
+
+            <label for="tipoCambio">
+              Tipo de cambio <span>*</span>
+            </label>
+
+            <div class="configuration-input">
+
+              <span class="input-icon">
+                <i class="bi bi-arrow-left-right"></i>
+              </span>
+
+              <input
+                id="tipoCambio"
+                type="number"
+                class="form-control"
+                name="tipoCambio"
+                [(ngModel)]="configuracion.tipoCambio"
+                min="0"
+                step="0.01"
+                placeholder="Ingrese el tipo de cambio"
+                required>
+
+            </div>
+
+            <small class="field-help">
+              Ingrese el valor de conversión correspondiente.
+            </small>
+
+          </div>
+
+          <!-- FECHA DE ACTUALIZACIÓN -->
+          <div class="configuration-field">
+
+            <label for="fechaActualizacion">
+              Fecha de actualización <span>*</span>
+            </label>
+
+            <div class="configuration-input">
+
+              <span class="input-icon">
+                <i class="bi bi-calendar3"></i>
+              </span>
+
+              <input
+                id="fechaActualizacion"
+                type="date"
+                class="form-control"
+                name="fechaActualizacion"
+                [(ngModel)]="configuracion.fechaActualizacion"
+                required>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- INFORMACIÓN -->
+        <div class="configuration-info">
+
+          <div class="info-icon">
+            <i class="bi bi-info-circle"></i>
+          </div>
+
+          <p>
+            Esta configuración será utilizada por los módulos del sistema.
+          </p>
+
+        </div>
+
+        <!-- ACCIONES -->
+        <div class="configuration-actions">
+
+          <button
+            type="submit"
+            class="btn btn-primary">
+
+            <i class="bi bi-save"></i>
+            Guardar configuración
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</section>
