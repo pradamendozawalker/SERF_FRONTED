@@ -8,8 +8,8 @@ import { Observable } from 'rxjs';
 })
 export class ReportesService {
 
-  private readonly apiUrl =
-    'http://127.0.0.1:8000/api/reportes';
+ private readonly apiUrl =
+  'https://serf-backend-5.onrender.com/api/reportes';
 
   constructor(private http: HttpClient) {}
 
